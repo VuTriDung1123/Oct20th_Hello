@@ -1,0 +1,534 @@
+/* --- CÀI ĐẶT CHUNG & FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+@font-face {
+    font-family: 'Baloo 2';
+    src: url('fonts/baloo2_semibold.woff2') format('woff2');
+    font-weight: 600;
+}
+@font-face {
+    font-family: 'Simple Snails';
+    src: url('fonts/simplesnails.woff2') format('woff2');
+    font-weight: normal;
+    font-style: italic;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Giữ nguyên overflow hidden cho body */
+    background-color: #000;
+    font-family: Arial, sans-serif;
+}
+body {
+    position: relative;
+}
+
+/* --- LỚP PHỦ BẮT ĐẦU --- */
+#start-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #FCEEF5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+#start-button {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #c94a7a;
+    background-color: #fff;
+    border: 3px solid #E6A4B4;
+    border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 20px rgba(230, 164, 180, 0.5);
+}
+#start-button:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* --- NỀN (STYLES GỐC) --- */
+.background-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+.background-image {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+.background-image.active {
+    opacity: 1;
+}
+
+/* --- KHỐI TEXT (STYLES GỐC) --- */
+.text-block {
+    position: fixed;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 2;
+    transition: opacity 0.8s ease-in-out;
+}
+.top-center { top: 15%; }
+.bottom-center {
+    bottom: 1%; /* Đã đẩy xuống thấp nhất */
+}
+.full-layout {
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    position: fixed;
+    box-sizing: border-box; /* Thêm box-sizing */
+}
+
+/* Cảnh 1: Chữ in hoa */
+.top-line {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 600;
+    font-size: 38px;
+    color: #c94a7a;
+    text-shadow:
+         -2px -2px 0 #E6A4B4, 2px -2px 0 #E6A4B4,
+         -2px  2px 0 #E6A4B4, 2px  2px 0 #E6A4B4,
+         -3px 0px 0 #E6A4B4, 3px 0px 0 #E6A4B4,
+         0px -3px 0 #E6A4B4, 0px  3px 0 #E6A4B4,
+         0 0 10px rgba(157, 111, 209, 0.7);
+    margin-bottom: 8px;
+    animation: slideInSpring 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes slideInSpring {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Phụ đề dùng font Dancing Script */
+#subtitle-line {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 30px;
+    color: #ff00f2;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0;
+}
+
+/* Container trang trí Trang 1 */
+#scene1-decorations {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease 1s;
+}
+#scene1-decorations.active {
+    opacity: 1;
+}
+
+/* Style chung cho ảnh trang trí */
+.decoration-image {
+    position: absolute;
+    /* width: 120px; Xóa width chung */
+    height: auto;
+    object-fit: contain;
+}
+
+/* (ĐÃ CẬP NHẬT) Định vị và kích thước từng ảnh trang trí */
+#treeleft { top: 10px; left: 10px; width: 400px; } /* Phóng to */
+#treeright { top: 10px; right: 10px; width: 400px; } /* Phóng to */
+#cutecat { top: 50%; right: 40px; transform: translateY(-50%); width: 250px; } /* Phóng to */
+/*#cutecat { top: 50%; left: 40px; transform: translateY(-50%); width: 250px; } /* Phóng to */
+/*#catcute { top: 50%; right: 40px; transform: translateY(-50%); width: 250px; } /* Phóng to */
+#flower { bottom: 30px; left: 30px; width: 200px;} /* Phóng to */
+#threehearts { bottom: 50px; right: 60%; transform: translateX(110%); width: 200px;} /* Phóng to */
+#pinkflower { bottom: 30px; right: 30px; width: 200px;} /* Phóng to */
+
+
+/* --- CẢNH 2: STYLES --- */
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* GIFs ở góc Trang 2 */
+#gif-top-left,
+#gif-top-right {
+    position: absolute;
+    top: 30px;
+    width: 150px;
+    height: 150px;
+    z-index: 5;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1.5s;
+}
+#gif-top-left {
+    left: 30px;
+}
+#gif-top-right {
+    right: 30px;
+}
+
+/* Cột 1: Thơ */
+.scene-2-poem {
+    flex-basis: 25%;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #ff00f2;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    text-align: left;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1.5s;
+}
+.scene-2-poem p {
+    margin: 5px 0;
+}
+
+/* Cột 2: Nội dung chính (Thư) */
+.scene-2-main {
+    flex-basis: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cột 3: GIFs cũ */
+.scene-2-gifs {
+    flex-basis: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1.5s;
+}
+.gif-image {
+    width: 250px;
+    height: 250px;
+    margin: 15px 0;
+}
+
+/* Style cho Tiêu đề (đầu trang) */
+.scene-2-header {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 42px;
+    color: #ff00f2;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    display: inline-block;
+    opacity: 0;
+    animation: fadeIn 2s forwards 0.5s;
+    position: relative;
+    margin-bottom: 20px;
+}
+.scene-2-header p {
+    margin: 0;
+}
+.scene-2-header::before,
+.scene-2-header::after {
+    content: '💖';
+    position: absolute;
+    top: 50%;
+    /* THAY ĐỔI: Tăng scale từ 0.8 -> 1.1 */
+    transform: translateY(-50%) scale(1.1); 
+    /* THAY ĐỔI: Tăng font-size từ 30px -> 40px */
+    font-size: 40px; 
+    opacity: 0.7;
+    text-shadow: none;
+}
+.scene-2-header::before {
+     /* THAY ĐỔI: Tăng khoảng cách từ -40px -> -55px */
+    left: -55px;
+}
+.scene-2-header::after {
+     /* THAY ĐỔI: Tăng khoảng cách từ -40px -> -55px */
+    right: -55px;
+}
+
+
+/* Style cho Khung thư (ở giữa) */
+.scene-2-letter {
+    background-color: rgba(255, 255, 255, 0.95);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 39px,
+        #a2d2ff 40px
+    );
+    background-size: 100% 40px;
+    background-position: 0 10px;
+    border-radius: 8px;
+    border: 3px solid #E6A4B4;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    max-width: 100%;
+    width: 90%;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1s;
+    box-sizing: border-box; /* Thêm box-sizing */
+}
+
+/* Style cho chữ bên trong thư */
+.scene-2-letter p {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: #d6336c;
+    text-shadow: none;
+    margin: 0;
+    line-height: 40px;
+    padding-top: 5px;
+    text-align: left;
+    text-indent: 2em;
+    min-height: 40px;
+}
+
+/* Style cho chữ ký */
+.scene-2-letter p#letter-signature {
+    text-indent: 0;
+    text-align: right;
+    margin-top: 20px;
+    font-style: italic;
+    transition: opacity 0.5s ease;
+}
+
+
+/* Hiệu ứng tim bay (Trang 2) */
+#hearts-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 180, 180, 0.4);
+    font-size: 24px;
+    user-select: none;
+    animation: flyUp linear;
+}
+@keyframes flyUp {
+    from { transform: translateY(0) translateX(0); opacity: 1; }
+    to {
+        transform: translateY(-100vh) translateX(var(--drift, 0px));
+        opacity: 0;
+    }
+}
+
+/* --- NÚT REPLAY --- */
+#replay-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 11;
+    background: none;
+    border: none;
+    padding: 0;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: opacity 0.5s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #F8F4E1;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    line-height: 1;
+}
+#replay-button::before {
+    content: '💖';
+    font-size: 65px;
+    line-height: 1;
+    text-shadow: none;
+    order: 1;
+}
+#replay-button:hover {
+    transform: scale(1.15);
+}
+
+
+/* ===============================================
+=== KHỐI RESPONSIVE CHO ĐIỆN THOẠI (MỚI) ===
+===============================================
+*/
+@media (max-width: 768px) {
+
+    /* --- NÚT BẮT ĐẦU --- */
+    #start-button {
+        width: 150px;
+        height: 150px;
+        font-size: 18px;
+    }
+
+    /* --- CẢNH 1: TRANG TRÍ --- */
+    /* Thu nhỏ các ảnh trang trí để không bị chồng chéo */
+    #treeleft, #treeright {
+        width: 120px;
+    }
+    #cutecat {
+        width: 100px;
+        right: 10px;
+    }
+    #flower, #pinkflower {
+        width: 80px;
+        bottom: 10px;
+    }
+    #flower { left: 10px; }
+    #pinkflower { right: 10px; }
+    #threehearts {
+        width: 100px;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto; /* Ghi đè thuộc tính right */
+    }
+
+    /* --- CẢNH 1: FONT CHỮ --- */
+    .top-line {
+        font-size: 24px; /* Giảm cỡ chữ tiêu đề */
+    }
+    #subtitle-line {
+        font-size: 20px; /* Giảm cỡ chữ phụ đề */
+        bottom: 5%; /* Nâng phụ đề lên một chút */
+    }
+
+    /* --- CẢNH 2: BỐ CỤC CHÍNH --- */
+    .full-layout {
+        flex-direction: column;   /* Chuyển từ hàng ngang (row) sang cột (column) */
+        justify-content: flex-start; /* Căn chỉnh các mục lên đầu */
+        overflow-y: auto;          /* CHO PHÉP CUỘN DỌC chỉ trong khung cảnh 2 */
+        overflow-x: hidden;
+        padding: 20px 10px;        /* Giảm padding ngang */
+        padding-bottom: 100px;     /* Thêm padding dưới để không bị nút Replay che */
+    }
+
+    /* Ẩn các GIF ở góc để tránh rối mắt */
+    #gif-top-left,
+    #gif-top-right {
+        display: none;
+    }
+
+    /* --- CẢNH 2: CÁC THÀNH PHẦN --- */
+    
+    /* Đặt lại kích thước cho các cột con (thơ, thư, gifs) */
+    .scene-2-poem,
+    .scene-2-main,
+    .scene-2-gifs {
+        flex-basis: auto; /* Xóa flex-basis cố định */
+        width: 100%;      /* Cho chiều rộng tối đa */
+        margin-bottom: 30px; /* Tạo khoảng cách giữa các khối */
+    }
+
+    /* Căn giữa bài thơ */
+    .scene-2-poem {
+        text-align: center;
+        font-size: 16px;
+        order: 2; /* Thay đổi thứ tự: Thư -> Thơ -> GIFs */
+    }
+    .scene-2-main {
+        order: 1; /* Đẩy thư lên đầu */
+    }
+    .scene-2-gifs {
+        order: 3; /* Cho GIFs xuống cuối */
+    }
+
+
+    /* Thu nhỏ tiêu đề Cảnh 2 */
+    .scene-2-header {
+        font-size: 28px;
+        text-align: center;
+    }
+    /* Điều chỉnh lại vị trí trái tim của tiêu đề */
+    .scene-2-header::before,
+    .scene-2-header::after {
+        font-size: 25px; 
+    }
+    .scene-2-header::before { left: -30px; }
+    .scene-2-header::after { right: -30px; }
+
+    /* Điều chỉnh khung thư */
+    .scene-2-letter {
+        width: 100%; /* Đã là 90% từ style gốc, nhưng 100% cho chắc */
+        padding: 20px 15px;
+        
+        /* QUAN TRỌNG: Chỉnh lại dòng kẻ cho vừa với font mới */
+        background-image: repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent 29px,
+            #a2d2ff 30px
+        );
+        background-size: 100% 30px;
+        background-position: 0 8px;
+    }
+
+    /* Thu nhỏ chữ trong thư */
+    .scene-2-letter p {
+        font-size: 19px;
+        line-height: 30px; /* Phải khớp với line-height của background-image */
+        min-height: 30px;  /* Phải khớp với line-height */
+        padding-top: 2px;
+    }
+
+    /* Sắp xếp 2 GIF cuối cùng nằm ngang */
+    .scene-2-gifs {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+    }
+    .gif-image {
+        width: 130px; /* Thu nhỏ GIF */
+        height: 130px;
+        margin: 0 10px;
+    }
+
+    /* --- NÚT REPLAY --- */
+    #replay-button {
+        width: 60px;
+        height: 60px;
+        font-size: 14px;
+        bottom: 15px;
+        right: 15px;
+    }
+    #replay-button::before {
+        font-size: 45px;
+    }
+
+}
